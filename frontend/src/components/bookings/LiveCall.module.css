@@ -1,0 +1,75 @@
+/* Separate CSS module; no changes to existing dashboard styling. */
+.liveAction.liveAction {
+    background: #dc464d;
+    border-color: #dc464d;
+    color: #fff;
+    font-weight: 600;
+}
+.liveAction.liveAction:hover:not(:disabled) {
+    background: #c93840;
+    border-color: #c93840;
+}
+.liveAction.liveAction:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+.liveBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    color: #c93942;
+    background: #fff0f1;
+    white-space: nowrap;
+}
+.liveDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #dc464d;
+    flex: none;
+}
+.reminder {
+    box-sizing: border-box;
+    border: 1px solid #e4e4e7;
+    background: #fff;
+    color: #202024;
+    border-radius: 16px;
+    padding: 24px;
+    width: min(420px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    margin: auto;
+    box-shadow: 0 20px 65px #0003;
+}
+.reminder::backdrop { background: #18181b80; }
+.reminderIcon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: #c93942;
+    background: #fff0f1;
+    margin-bottom: 16px;
+}
+.reminder h2 {
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.3;
+}
+.reminder p {
+    font-size: 13px;
+    color: #68686e;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+.reminder .linkNotice { color: #a15d18; }
+.reminderActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
