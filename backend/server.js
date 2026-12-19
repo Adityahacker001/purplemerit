@@ -35,6 +35,11 @@ app.use(express.urlencoded({
 
 app.use(cookieParser());
 
+app.use("/api", (req, res, next) => {
+    res.setHeader("Cache-Control", "private, no-store");
+    next();
+});
+
 // Test route
 
 app.get("/", (req, res) => {
