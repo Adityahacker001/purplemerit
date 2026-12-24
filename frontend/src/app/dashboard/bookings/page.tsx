@@ -118,7 +118,7 @@ export default function BookingsPage() {
 
     return (
 
-        <div className="w-full px-6 py-8 lg:px-10 lg:py-10 2xl:px-12">
+        <div className="w-full min-w-0 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10 2xl:px-12">
 
             {/* ================= PAGE HEADING ================= */}
 
@@ -136,17 +136,17 @@ export default function BookingsPage() {
 
             {/* ================= HERO SECTION ================= */}
 
-            <section className="relative isolate flex min-h-[440px] overflow-hidden rounded-[24px] bg-[#18181B] text-white">
+            <section className="relative isolate flex min-h-[440px] min-w-0 overflow-hidden rounded-[24px] bg-[#18181B] text-white">
 
                 {/* Left side content */}
 
-                <div className="relative z-10 flex w-full flex-col justify-center px-8 py-12 xl:w-[60%] xl:px-[56px] xl:py-[52px]">
+                <div className="relative z-10 flex w-full min-w-0 flex-col justify-center px-5 py-9 sm:px-8 sm:py-12 xl:w-[60%] xl:px-[56px] xl:py-[52px]">
 
                     <p className="mb-6 text-[13px] font-medium tracking-[2.2px] text-[#A1A1AA]">
                         BOOKINGS · 1:1 CALLS
                     </p>
 
-                    <h2 className="text-[32px] font-semibold leading-[1.16] tracking-[-1px] xl:text-[38px] 2xl:text-[44px]">
+                    <h2 className="text-2xl font-semibold leading-[1.16] tracking-[-1px] sm:text-[32px] xl:text-[38px] 2xl:text-[44px]">
 
                         Get paid for your time,
 
@@ -169,7 +169,7 @@ export default function BookingsPage() {
                     <button
                         type="button"
                         onClick={handleSetup}
-                        className="mt-6 flex h-[52px] w-fit cursor-pointer items-center justify-center gap-3 rounded-[12px] bg-white px-6 text-[15px] font-semibold text-[#18181B] transition hover:bg-neutral-200"
+                        className="mt-6 flex min-h-[48px] w-fit cursor-pointer items-center justify-center gap-3 rounded-[12px] bg-white px-6 text-[15px] font-semibold text-[#18181B] transition hover:bg-neutral-200"
                     >
 
                         Set up bookings
@@ -284,7 +284,7 @@ export default function BookingsPage() {
 
                 {/* Section header */}
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E7] px-7 py-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E7] px-5 py-5 sm:px-7">
 
                     <p className="text-[13px] font-medium tracking-[1.4px] text-[#71717A]">
                         GET STARTED · 2 STEPS + 2 OPTIONAL
@@ -316,7 +316,7 @@ export default function BookingsPage() {
 
                     {/* ================= STEP 1 ================= */}
 
-                    <div className="min-h-[200px] border-b border-[#E4E4E7] p-7 md:border-b-0 md:border-r">
+                    <div className="min-h-[200px] border-b border-[#E4E4E7] p-5 sm:p-7 md:border-b-0 md:border-r">
 
                         {/* Step number */}
 
@@ -356,7 +356,7 @@ export default function BookingsPage() {
 
                     {/* ================= STEP 2 ================= */}
 
-                    <div className="min-h-[200px] p-7">
+                    <div className="min-h-[200px] p-5 sm:p-7">
 
                         {/* Step number */}
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -20,7 +20,8 @@ import {
     BookOpen,
     ChevronRight,
     ChevronsUpDown,
-    LogOut
+    LogOut,
+    X
 } from "lucide-react";
 
 import { authService } from "@/services/authService";
@@ -73,12 +74,46 @@ interface CreatorProfile {
     profile_image?: string | null;
 }
 
-export default function Sidebar() {
+interface SidebarProps {
+    mobileOpen: boolean;
+    onClose: () => void;
+}
+
+export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
 
     const pathname = usePathname();
     const router = useRouter();
 
     const { requestNavigation } = useNavigationGuard();
+    const closeButtonRef = useRef<HTMLButtonElement>(null);
+    const sidebarRef = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        if (!mobileOpen) return;
+
+        closeButtonRef.current?.focus();
+        const trapFocus = (event: KeyboardEvent) => {
+            if (event.key !== "Tab") return;
+
+            const focusable = sidebarRef.current?.querySelectorAll<HTMLElement>(
+                'a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])'
+            );
+            if (!focusable?.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        };
+
+        document.addEventListener("keydown", trapFocus);
+        return () => document.removeEventListener("keydown", trapFocus);
+    }, [mobileOpen]);
 
     const handleNavigation = (
         event: MouseEvent<HTMLAnchorElement>,
@@ -196,35 +231,73 @@ export default function Sidebar() {
 
     return (
 
-        <aside className="flex h-dvh w-[248px] 2xl:w-[290px] shrink-0 flex-col border-r border-[#dedfe3] bg-[#F3F4F7] px-5 py-6">
+        <>
+            {mobileOpen && (
+                <button
+                    type="button"
+                    aria-label="Close navigation menu"
+                    onClick={onClose}
+                    className="fixed inset-0 z-40 bg-black/40 md:hidden"
+                />
+            )}
+
+        <aside
+            ref={sidebarRef}
+            id="dashboard-navigation"
+            aria-label="Creator navigation"
+            aria-modal={mobileOpen ? true : undefined}
+            role={mobileOpen ? "dialog" : undefined}
+            className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-[88vw] max-w-[320px] shrink-0 flex-col border-r border-[#dedfe3] bg-[#F3F4F7] px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] transition-transform duration-200 md:visible md:static md:z-auto md:h-dvh md:w-[76px] md:translate-x-0 md:px-2 md:py-5 lg:w-[248px] lg:px-5 lg:py-6 2xl:w-[290px] ${
+                mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full"
+            }`}
+        >
 
             {/* Brand logo */}
-            <Link
-                href="/dashboard"
-                onClick={event => handleNavigation(event, "/dashboard")}
-                className="mb-6 flex items-center gap-2"
-            >
-                <div className="h-7 w-7 rounded-[7px] bg-[#18181B]" />
-                <span className="text-[19px] font-semibold tracking-tight">
-                    Creators.app
-                </span>
-            </Link>
+            <div className="mb-6 flex items-center gap-2">
+                <Link
+                    href="/dashboard"
+                    onClick={event => {
+                        onClose();
+                        handleNavigation(event, "/dashboard");
+                    }}
+                    className="flex min-w-0 items-center gap-2"
+                >
+                    <div className="h-7 w-7 shrink-0 rounded-[7px] bg-[#18181B]" />
+                    <span className="text-[19px] font-semibold tracking-tight md:hidden lg:block">
+                        Creators.app
+                    </span>
+                </Link>
+                <button
+                    ref={closeButtonRef}
+                    type="button"
+                    aria-label="Close navigation menu"
+                    onClick={onClose}
+                    className="ml-auto flex h-10 w-10 items-center justify-center rounded-lg text-neutral-600 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7963b0] md:hidden"
+                >
+                    <X size={20} />
+                </button>
+            </div>
 
             {/* Website card */}
-            <div className="mb-6">
-                <p className="mb-3 text-[11px] font-medium text-[#77777E]">
+            <div className="mb-6 min-w-0">
+                <p className="mb-3 text-[11px] font-medium text-[#77777E] md:hidden lg:block">
                     YOUR WEBSITE
                 </p>
                 <Link
                     href="/customize"
-                    onClick={event => handleNavigation(event, "/customize")}
-                    className="flex items-center gap-2.5 rounded-xl border border-[#E2E3E7] bg-white p-3 transition hover:border-neutral-300"
+                    onClick={event => {
+                        onClose();
+                        handleNavigation(event, "/customize");
+                    }}
+                    aria-label={`Your website: creators.app/${profile?.username || "creator"}`}
+                    title="Your website"
+                    className="flex min-w-0 items-center gap-2.5 rounded-xl border border-[#E2E3E7] bg-white p-3 transition hover:border-neutral-300 md:justify-center md:p-2 lg:justify-start lg:p-3"
                 >
                     {renderAvatar()}
-                    <span className="min-w-0 flex-1 truncate text-[13px] font-medium">
+                    <span className="min-w-0 flex-1 truncate text-[13px] font-medium md:hidden lg:block">
                         creators.app/{profile?.username || "creator"}
                     </span>
-                    <ChevronRight size={16} className="shrink-0 text-neutral-500" />
+                    <ChevronRight size={16} className="shrink-0 text-neutral-500 md:hidden lg:block" />
                 </Link>
             </div>
 
@@ -235,7 +308,7 @@ export default function Sidebar() {
 
                     <div key={group.title}>
 
-                        <p className="mb-2 px-2 text-[11px] font-medium text-[#77777E]">
+                        <p className="mb-2 px-2 text-[11px] font-medium text-[#77777E] md:sr-only lg:not-sr-only">
                             {group.title}
                         </p>
 
@@ -252,7 +325,7 @@ export default function Sidebar() {
                                         pathname.startsWith("/dashboard/availability")
                                     );
 
-                                const classes = `flex w-full items-center gap-3 rounded-md border px-3 py-3 text-[15px] transition ${
+                                const classes = `flex w-full items-center gap-3 rounded-md border px-3 py-3 text-[15px] transition md:justify-center md:px-2 lg:justify-start lg:px-3 ${
                                     isActive
                                         ? "border-[#E0E1E5] bg-white font-medium text-[#18181B]"
                                         : "border-transparent text-[#45454B] hover:bg-white/60"
@@ -266,7 +339,7 @@ export default function Sidebar() {
                                             className="shrink-0"
                                         />
 
-                                        <span className="flex-1">
+                                        <span className="flex-1 md:hidden lg:block">
                                             {item.name}
                                         </span>
 
@@ -285,8 +358,12 @@ export default function Sidebar() {
                                     <Link
                                         key={item.name}
                                         href={item.href}
-                                        onClick={event => handleNavigation(event, item.href!)}
+                                        onClick={event => {
+                                            onClose();
+                                            handleNavigation(event, item.href!);
+                                        }}
                                         className={classes}
+                                        title={item.name}
                                         aria-current={
                                             isActive ? "page" : undefined
                                         }
@@ -323,7 +400,7 @@ export default function Sidebar() {
 
                 {accountOpen && (
 
-                    <div className="absolute bottom-full left-0 mb-2 w-full rounded-lg border border-neutral-200 bg-white p-2 shadow-lg">
+                    <div className="absolute bottom-full left-0 z-30 mb-2 w-full rounded-lg border border-neutral-200 bg-white p-2 shadow-lg md:left-full md:bottom-0 md:mb-0 md:ml-2 md:w-[220px] lg:left-0 lg:bottom-full lg:mb-2 lg:ml-0 lg:w-full">
 
                         <button
                             onClick={() => requestNavigation(() => { void handleLogout(); })}
@@ -353,12 +430,14 @@ export default function Sidebar() {
                     type="button"
                     onClick={() => setAccountOpen(!accountOpen)}
                     aria-expanded={accountOpen}
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-[#E0E1E5] bg-white p-3 text-left"
+                    aria-label={`Account menu for ${profile?.full_name || "Creator"}`}
+                    title="Account"
+                    className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-[#E0E1E5] bg-white p-3 text-left md:justify-center md:p-2 lg:justify-start lg:p-3"
                 >
 
                     {renderAvatar()}
 
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1 md:hidden lg:block">
 
                         <p className="truncate text-[15px] font-medium">
                             {profile?.full_name || "Creator"}
@@ -372,7 +451,7 @@ export default function Sidebar() {
 
                     <ChevronsUpDown
                         size={17}
-                        className="shrink-0 text-neutral-500"
+                        className="shrink-0 text-neutral-500 md:hidden lg:block"
                     />
 
                 </button>
@@ -380,6 +459,7 @@ export default function Sidebar() {
             </div>
 
         </aside>
+        </>
 
     );
 }

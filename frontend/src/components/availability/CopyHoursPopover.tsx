@@ -73,7 +73,7 @@ export default function CopyHoursPopover({
 
         <div
             ref={popoverRef}
-            className="absolute right-0 top-full z-40 mt-2 w-[290px] rounded-xl border border-neutral-200 bg-white p-4 shadow-xl"
+            className="absolute right-[-16px] top-full z-40 mt-2 w-[min(290px,calc(100vw-32px))] rounded-xl border border-neutral-200 bg-white p-4 shadow-xl md:right-0"
         >
 
             {/* Heading */}

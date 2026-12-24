@@ -143,9 +143,9 @@ export default function TimeSlot({
 
     return (
 
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-0 max-w-full flex-col gap-1">
 
-            <div className="flex flex-wrap items-center gap-1.5 rounded-lg bg-[#F5F5F4] p-1">
+            <div className="flex max-w-full flex-wrap items-center gap-1.5 rounded-lg bg-[#F5F5F4] p-1">
 
                 {/* Start time picker */}
 

@@ -65,6 +65,7 @@
     color: #68686e;
     line-height: 1.6;
     margin-top: 10px;
+    overflow-wrap: anywhere;
 }
 .reminder .linkNotice { color: #a15d18; }
 .reminderActions {

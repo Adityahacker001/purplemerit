@@ -412,7 +412,7 @@ export default function AvailabilityPage() {
 
     return (
 
-        <div className="w-full px-6 py-8 lg:px-10 2xl:px-12">
+        <div className="w-full min-w-0 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 2xl:px-12">
 
             {/* Back button */}
 
@@ -435,7 +435,7 @@ export default function AvailabilityPage() {
 
                 <div>
 
-                    <h1 className="text-[30px] font-semibold tracking-tight">
+                    <h1 className="text-2xl font-semibold tracking-tight sm:text-[30px]">
 
                         Availability & pricing
 
@@ -574,7 +574,7 @@ export default function AvailabilityPage() {
                     onClick={() =>
                         handleTabChange("availability")
                     }
-                    className={`flex cursor-pointer items-center gap-2 rounded-md px-4 py-2.5 text-xs font-medium transition ${
+                    className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-md px-3 py-2.5 text-xs font-medium transition sm:px-4 ${
                         activeTab === "availability"
                             ? "bg-[#18181B] text-white"
                             : "text-neutral-500 hover:bg-neutral-100"
@@ -595,7 +595,7 @@ export default function AvailabilityPage() {
                     onClick={() =>
                         handleTabChange("pricing")
                     }
-                    className={`flex cursor-pointer items-center gap-2 rounded-md px-4 py-2.5 text-xs font-medium transition ${
+                    className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-md px-3 py-2.5 text-xs font-medium transition sm:px-4 ${
                         activeTab === "pricing"
                             ? "bg-[#18181B] text-white"
                             : "text-neutral-500 hover:bg-neutral-100"
@@ -723,7 +723,7 @@ export default function AvailabilityPage() {
 
             {activeTab === "pricing" && (
 
-                <section className="rounded-2xl border border-neutral-200 bg-white p-6">
+                <section className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6">
 
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-100">
 
@@ -759,7 +759,7 @@ export default function AvailabilityPage() {
 
                 <div
                     role="status"
-                    className="fixed bottom-7 left-1/2 z-[90] flex w-max max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-3 rounded-lg bg-[#2E8B63] px-4 py-3 text-white shadow-lg"
+                    className="fixed bottom-[max(1.75rem,env(safe-area-inset-bottom))] left-1/2 z-[90] flex w-max max-w-[calc(100vw-32px)] -translate-x-1/2 flex-wrap items-center gap-3 rounded-lg bg-[#2E8B63] px-4 py-3 text-white shadow-lg"
                 >
 
                     <Check

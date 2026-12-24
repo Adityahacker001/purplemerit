@@ -154,7 +154,7 @@ export default function WeeklySchedule({
 
     return (
 
-        <section className="rounded-2xl border border-neutral-200 bg-white p-6">
+        <section className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6">
 
             {/* Section heading */}
 
@@ -214,7 +214,7 @@ export default function WeeklySchedule({
 
                         {/* Time slots */}
 
-                        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                        <div className="flex min-w-0 flex-1 basis-full flex-wrap items-center gap-2 md:basis-auto">
 
                             {day.isAvailable ? (
 
@@ -271,7 +271,7 @@ export default function WeeklySchedule({
 
                         {/* Copy hours button */}
 
-                        <div className="relative shrink-0">
+                        <div className="relative ml-auto shrink-0 md:ml-0">
 
                             <button
                                 type="button"

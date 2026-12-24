@@ -7,7 +7,7 @@ export default function DashboardPage() {
     const router = useRouter();
 
     return (
-        <div className="w-full px-6 py-8 lg:px-10 2xl:px-12">
+        <div className="w-full min-w-0 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 2xl:px-12">
 
             <header>
                 <h1 className="text-[30px] font-semibold tracking-tight">
@@ -19,7 +19,7 @@ export default function DashboardPage() {
                 </p>
             </header>
 
-            <section className="mt-8 rounded-2xl border border-neutral-200 bg-white p-6">
+            <section className="mt-8 min-w-0 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6">
 
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-neutral-100">
                     <CalendarDays size={24} />
@@ -36,7 +36,7 @@ export default function DashboardPage() {
 
                 <button
                     onClick={() => router.push("/dashboard/bookings")}
-                    className="mt-5 flex cursor-pointer items-center gap-2 rounded-lg bg-[#18181B] px-5 py-3 text-sm font-medium text-white"
+                    className="mt-5 flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-[#18181B] px-5 py-3 text-sm font-medium text-white"
                 >
                     Go to bookings
                     <ArrowUpRight size={16} />

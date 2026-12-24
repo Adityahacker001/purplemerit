@@ -30,13 +30,13 @@ export default function CancelBookingModal({
 
     return (
 
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/40 p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
 
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-label={isDecline ? "Decline request" : "Cancel booking"}
-                className="w-full max-w-[420px] rounded-2xl bg-white p-6 shadow-xl"
+                className="max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-full max-w-[420px] overflow-y-auto rounded-2xl bg-white p-6 shadow-xl"
             >
 
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-red-50 text-red-600">
@@ -59,7 +59,7 @@ export default function CancelBookingModal({
                         ? "You are declining the call request from "
                         : "You are cancelling the scheduled call with "}
 
-                    <strong>{booking.customer_name}</strong>.
+                    <strong className="break-words">{booking.customer_name}</strong>.
 
                     This action cannot be undone.
 
@@ -102,7 +102,7 @@ export default function CancelBookingModal({
 
                 )}
 
-                <div className="mt-5 grid grid-cols-2 gap-3">
+                <div className="mt-5 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
 
                     <button
                         type="button"

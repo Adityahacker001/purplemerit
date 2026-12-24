@@ -195,7 +195,7 @@ export default function UnavailableDatesModal({
     return (
 
         <div
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/40 p-4"
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/40 p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]"
             onClick={() => {
                 if (!loading) onClose();
             }}
@@ -206,7 +206,7 @@ export default function UnavailableDatesModal({
                 aria-modal="true"
                 aria-labelledby="unavailable-title"
                 onClick={e => e.stopPropagation()}
-                className="max-h-[95dvh] w-full max-w-[440px] overflow-y-auto rounded-2xl bg-white p-6 text-[#18181B] shadow-2xl"
+                className="max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-full max-w-[440px] overflow-y-auto rounded-2xl bg-white p-4 text-[#18181B] shadow-2xl sm:p-6"
             >
 
                 {/* Modal header */}
@@ -456,7 +456,7 @@ export default function UnavailableDatesModal({
 
                 {/* Footer buttons */}
 
-                <div className="mt-5 flex items-center justify-end gap-2">
+                <div className="sticky bottom-0 mt-5 flex items-center justify-end gap-2 bg-white pb-[env(safe-area-inset-bottom)] pt-2">
 
                     <button
                         type="button"
